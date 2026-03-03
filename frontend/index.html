@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Wallet Monitor - Fraud Detection Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                Bitcoin Wallet Monitor
+            </div>
+            <div class="config-info" id="configInfo">
+                <p>Loading configuration...</p>
+            </div>
+        </header>
+
+        <!-- Notifications -->
+        <div id="notifications"></div>
+
+        <!-- Main Content Grid -->
+        <div class="grid-layout">
+            <!-- Wallet Management Card -->
+            <div class="card">
+                <h2>Wallet Management</h2>
+
+                <div class="form-group">
+                    <label for="walletId">Wallet ID</label>
+                    <input type="text" id="walletId" placeholder="Enter existing wallet ID or create new">
+                </div>
+
+                <button class="btn-primary" id="createWalletBtn">
+                    Create New Wallet
+                </button>
+
+                <!-- Create Wallet Form -->
+                <div id="createWalletForm">
+                    <h3>New Wallet Details</h3>
+                    <div class="form-group">
+                        <label for="walletLabel">Wallet Label</label>
+                        <input type="text" id="walletLabel" placeholder="e.g., My Trading Wallet" maxlength="100">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-success" id="submitWalletBtn">
+                            Create Wallet
+                        </button>
+                        <button class="btn-secondary" id="cancelWalletBtn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <!-- Wallet Operations -->
+                <div class="wallet-input-section">
+                    <button class="btn-primary" id="getTransactionsBtn">
+                        Get Transactions
+                    </button>
+                    <button class="btn-primary" id="getAlertsBtn">
+                        Get Fraud Alerts
+                    </button>
+                </div>
+            </div>
+
+            <!-- Application Info Card -->
+            <div class="card">
+                <h2>Application Information</h2>
+                <p>
+                    <strong>Bitcoin Wallet Monitor</strong> is a production-style application
+                    for monitoring Bitcoin wallets with real-time fraud detection.
+                </p>
+                <h3 style="margin-top: 20px; color: var(--secondary-color);">Features</h3>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li>✓ Create and manage Bitcoin wallets</li>
+                    <li>✓ Fetch transaction history</li>
+                    <li>✓ Real-time fraud detection</li>
+                    <li>✓ High-frequency transaction alerts</li>
+                    <li>✓ Large transaction monitoring</li>
+                    <li>✓ Failed transaction tracking</li>
+                </ul>
+                <h3 style="margin-top: 20px; color: var(--secondary-color);">API Documentation</h3>
+                <p>
+                    Interactive API documentation available at:<br>
+                    <strong>Swagger UI:</strong> <a href="http://localhost:8000/docs"
+                        target="_blank">http://localhost:8000/docs</a><br>
+                    <strong>ReDoc:</strong> <a href="http://localhost:8000/redoc"
+                        target="_blank">http://localhost:8000/redoc</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Transactions Section -->
+        <div class="card" style="margin-bottom: 30px;">
+            <div id="transactionsContainer">
+                <p class="empty-message">No transactions loaded yet. Enter a wallet ID and click "Get Transactions"</p>
+            </div>
+        </div>
+
+        <!-- Fraud Alerts Section -->
+        <div class="card" style="margin-bottom: 30px;">
+            <div id="alertsContainer">
+                <p class="empty-message">No fraud alerts loaded yet. Enter a wallet ID and click "Get Fraud Alerts"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
